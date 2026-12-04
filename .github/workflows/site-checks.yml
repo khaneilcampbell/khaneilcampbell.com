@@ -37,6 +37,9 @@ jobs:
       - name: Security audit
         run: bash scripts/security-check.sh .
 
+      - name: SEO audit (titles, descriptions, canonical URLs, social cards, structured data, sitemap)
+        run: python3 scripts/seo_audit.py .
+
   links:
     name: Link checker
     runs-on: ubuntu-latest

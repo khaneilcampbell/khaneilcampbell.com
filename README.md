@@ -155,6 +155,7 @@ Checks before committing (CI runs all of them):
 python3 scripts/build.py . --check
 python3 scripts/site_audit.py .
 bash scripts/security-check.sh .
+python3 scripts/seo_audit.py .
 lychee --config lychee.toml --root-dir "$PWD" --offline ./*.html
 npx @lhci/cli@0.15.1 autorun
 ```
@@ -165,6 +166,10 @@ insecure or unprotected links, local links that do not resolve, and a CSP meta
 tag that differs from `_headers`. [lychee](https://lychee.cli.rs) checks every
 link and `#fragment`, external ones included. Lighthouse runs the accessibility
 audit on every page and fails below a score of 100.
+`seo_audit.py` fails on a missing title, description, canonical URL, Open Graph
+tag or single `h1`, on JSON-LD that does not parse, and on a sitemap that lists a
+missing or `noindex` page or leaves out an indexable one. It only checks what the
+pages say; it makes no claims about rankings or traffic.
 
 ## Deployment
 
